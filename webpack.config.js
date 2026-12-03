@@ -1,22 +1,22 @@
-const path = require('path'); // Import path once
+const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin'); // Import HtmlWebpackPlugin once
 
 module.exports = {
-  entry: './src/index.tsx', // Entry point of your application
+  entry: './src/index.tsx',
   output: {
-    filename: 'bundle.js', // Output bundled file
-    path: path.resolve(__dirname, 'dist'), // Output directory
+    filename: 'bundle.js',
+    path: path.resolve(__dirname, 'dist'),
   },
   module: {
     rules: [
       {
-        test: /\.tsx?$/, // Regex for .ts or .tsx files
-        use: 'ts-loader', // Use ts-loader for transpiling TypeScript files
-        exclude: /node_modules/, // Exclude node_modules
+        test: /\.tsx?$/,
+        use: 'ts-loader',
+        exclude: /node_modules/,
       },
       {
         test: /\.css$/,
-        use: ['style-loader', 'css-loader'], // Add this rule
+        use: ['style-loader', 'css-loader'],
       },
       {
         test: /\.(png|jpe?g|gif|svg)$/i,
@@ -32,17 +32,17 @@ module.exports = {
     ],
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'], // Resolve these extensions in imports
+    extensions: ['.tsx', '.ts', '.js'],
   },
   plugins: [
     new HtmlWebpackPlugin({
-      template: './src/index.html', // Template for the HTML file
+      template: './src/index.html',
     }),
   ],
   devServer: {
-    static: './dist', // Serve files from 'dist'
+    static: './dist',
     compress: true,
-    port: 9000, // Serve on port 9000
+    port: 9000,
   },
-  mode: 'development', // Set the mode to development
+  mode: 'development',
 };
